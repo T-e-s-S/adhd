@@ -1,37 +1,45 @@
-import ollama
-from tools import get_ram_usage
+import argparse
+from contextlib import closing
 
-messages = [{
-    "role" : "system",
-    "content" : "You are my twin, a personal AI assistant. Keep your responses concise and helpful"
-}]
-/
-while True:
-    x = input("Prompt: ")
-    if x == "exit":
-        break
+from agent import DEFAULT_MAX_TOOL_ITERATIONS, run_turn
+from history import load_messages, open_history, save_turn
+from tools import TOOLS
 
-    messages.append({
-        "role" : "user",
-        "content": x
-    })
 
-    response = ollama.chat(
-        model="qwen3.5:9b",
-        messages= messages,
-        stream= False,
-        tools=[get_ram_usage]
-        )
-    full_answer = ""
+model = "qwen3.5:9b"
+system_message = {
+    "role": "system",
+    "content": (
+        "You are my twin, a personal AI assistant. Keep your responses concise and helpful. "
+        "Use get_ram_usage for current RAM readings. Report memory sizes in GiB."
+    ),
+}
 
-    for chunk in response:
-        print(chunk.message.content, end = "", flush=True)
-        full_answer += chunk.message.content
 
-    messages.append({
-        "role" : "assistant",
-        "content" : full_answer
-    })
-    print()
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--max-tool-iterations", type=int, default=DEFAULT_MAX_TOOL_ITERATIONS,
+        help="Maximum rounds of tool calls per prompt (default: %(default)s).",
+    )
+    args = parser.parse_args()
+    if args.max_tool_iterations < 0:
+        parser.error("--max-tool-iterations must be nonnegative")
 
-    
+    with closing(open_history()) as db:
+        while True:
+            prompt = input("Prompt: ")
+            if prompt == "exit":
+                break
+
+            history = [system_message, *load_messages(db)]
+            turn = run_turn(
+                prompt, history, model=model, tools=TOOLS,
+                max_tool_iterations=args.max_tool_iterations,
+            )
+            save_turn(db, turn)
+            print(turn[-1].get("content", ""))
+
+
+if __name__ == "__main__":
+    main()
