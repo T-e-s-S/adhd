@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .env
 /backend/chat.sqlite3*
+/backend/memory.sqlite3*
