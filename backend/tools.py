@@ -130,16 +130,25 @@ def get_top_processes():
     return {"top_by_cpu": readings[:5]}
 
 
+def build_monitoring_tools():
+    functions = (
+        get_ram_usage, get_cpu_usage, get_gpu_usage, get_battery_status,
+        get_disk_usage, get_top_processes,
+    )
+    return {
+        function.__name__: function for function in functions
+        if PERMISSIONS.get(function.__name__) is Permission.READ_ONLY
+    }
+
+
 def build_tools(directories=(), confirm=None):
     permissions = Permissions(directories, confirm)
     computer = ComputerTools(permissions)
     functions = (
-        get_ram_usage, get_cpu_usage, get_gpu_usage, get_battery_status,
-        get_disk_usage, get_top_processes,
         computer.search_files, computer.list_directory, computer.read_file,
         computer.create_file, computer.open_application,
     )
-    return {
+    return build_monitoring_tools() | {
         function.__name__: function for function in functions
         if PERMISSIONS.get(function.__name__, Permission.RESTRICTED) is not Permission.RESTRICTED
     }

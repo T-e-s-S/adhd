@@ -15,6 +15,7 @@ def stream_reply(chat, model, messages, tools, on_text):
     """Forward visible text immediately and assemble one complete assistant message."""
     text = []
     calls = []
+    stream = None
     try:
         stream = chat(model=model, messages=messages, tools=tools, stream=True)
         for chunk in stream:
@@ -36,6 +37,11 @@ def stream_reply(chat, model, messages, tools, on_text):
                 )
     except (ollama.ResponseError, httpx.HTTPError, OSError, ValueError) as error:
         raise GenerationError(str(error)) from error
+    finally:
+        # Release Ollama's HTTP connection even when a client stops consuming text.
+        close = getattr(stream, "close", None)
+        if close is not None:
+            close()
 
     raise GenerationError("Ollama closed the stream before completing the reply.")
 

@@ -148,7 +148,7 @@ class MemoryTests(unittest.TestCase):
         self.client.embed.side_effect = ConnectionError("offline")
         with patch.object(history, "__file__", str(self.path.parent / "history.py")), \
                 patch.object(memory, "open_memory", return_value=self.db), \
-                patch.object(main, "run_turn", return_value=[{"role": "assistant", "content": "OK"}]) as run, \
+                patch("backend.chat.run_turn", return_value=[{"role": "assistant", "content": "OK"}]) as run, \
                 patch("sys.argv", ["main.py"]), patch("builtins.input", side_effect=["hello", "exit"]), \
                 redirect_stdout(io.StringIO()) as output:
             main.main()
