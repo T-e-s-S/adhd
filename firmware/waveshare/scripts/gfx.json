@@ -1,0 +1,23 @@
+{
+  "src/Arduino_DataBus.cpp": "342d946717361402f7cf2d1af437ee796deadbcbe7bcfe84a29debff3d9d0f65",
+  "src/Arduino_DataBus.h": "7dabd1133ae169152487db87930e9a6175abb8eca08a1f62cb2665f78488be6d",
+  "src/Arduino_G.cpp": "46e8698840cb736d6ba6f0aca1a283fa887ce384979c6b7f859ff6eb45e4432b",
+  "src/Arduino_G.h": "bfa9ac677740a086a61b5843aa6deab5be67ff200f6a0246034d69948b957417",
+  "src/Arduino_GFX.cpp": "5049f17072fa8473652cbb3f69176ce57288981db58cbe4fb327161a464d4ca5",
+  "src/Arduino_GFX.h": "e2e8f51e73b5b489f9b60264691ab13a39c215bdca122aee3d776d730c7163bd",
+  "src/Arduino_TFT.cpp": "dd1e2c556c9034411239f4169f15a425ebafa56125e10023f8e2d3b881d3bb6a",
+  "src/Arduino_TFT.h": "4d9eb70fc543ebe43b4deba19f27210a1c9de709c88e0d111aa2019fa1deb1de",
+  "src/Arduino_OLED.cpp": "b14435b63fc470cf1b029ba5f2c3ab89a46580fa3fc2e0dc13d111db29b8584a",
+  "src/Arduino_OLED.h": "728075e5c736471f6cea40041be2e1b58e1534e5b2efb56ac77e4e9322555b4a",
+  "src/databus/Arduino_ESP32QSPI.cpp": "c2936559ed12231a443e85fe0bb7c512641058ed1fd6fb18ad7a5dae6a6137d6",
+  "src/databus/Arduino_ESP32QSPI.h": "dccd549cb226442b62b56212754a046ba6fa055c0cc06906654861c9e7231318",
+  "src/display/Arduino_CO5300.cpp": "b9a36fe5d81da061f4c9c4ba10354ba2fd5259064c3f4ad14c4bb3412725aa59",
+  "src/display/Arduino_CO5300.h": "26a994653c07bc77ff4c0476c9c5f9c76094f300e6cf42962f520ff869355ec3",
+  "src/YCbCr2RGB.h": "5b75c28bf83a8eef05a85919c08175696e9920100f4b9736a759d6b6014458b7",
+  "src/font/glcdfont.h": "04d399ad4a25a132b52239b3c53c5638350845dfc3a2d036a0fb67bac353025e",
+  "src/gfxfont.h": "1a5044a5b5c80feaf2c8eada02cf077a0977b42bbfd6c5409d8cee3e681c6562",
+  "library.properties": "53e98b1af39e17a39743619ce5313f2a779f8c96151d4e6dcddf359a18063067",
+  "license.txt": "3e7bede50526352926c2283e640f2823d9f9f2165d1852044c4fb1bbac283106",
+  "src/canvas/Arduino_Canvas.h": "aeebd9193d38799c318bf9a3e95b8271467a05d2956f7ca9033f3f73464a091d",
+  "src/canvas/Arduino_Canvas.cpp": "afbb82229ab8d83ad022fe3b35a79b7560fe565589aa3ad28b0ee32a8f19346c"
+}
